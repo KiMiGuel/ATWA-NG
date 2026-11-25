@@ -55,7 +55,8 @@ def _cmd_scan(args) -> int:
     if not result.aps:
         mode = get_mode(args.iface)
         if mode == "managed":
-            print(f"no APs seen on {args.iface} (managed-mode scan returned nothing)",
+            print(f"no APs seen on {args.iface} (managed-mode scan returned nothing; "
+                  f"run `iw dev {args.iface} set monitor` first)",
                   file=sys.stderr)
         else:
             print(f"no APs seen on {args.iface} in {args.duration}s "
