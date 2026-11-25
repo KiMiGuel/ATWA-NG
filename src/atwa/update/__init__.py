@@ -29,6 +29,22 @@ TAGS_API_URL = f"https://api.github.com/repos/{REPOSITORY}/tags"
 USER_AGENT = "ATWA-NG-update-check"
 
 
+def _safe_urlopen(request, timeout: float):
+    """urlopen wrapper that rejects non-http(s) schemes (B310).
+
+    ``urlopen`` follows arbitrary schemes (file:, ftp:, ...) which is a
+    SSRF/path-traversal risk when the URL is ever derived from untrusted
+    input. All update URLs are fixed GitHub HTTPS endpoints, but validate
+    anyway so a future caller passing an attacker-controlled ``api_url``
+    cannot read local files.
+    """
+    url = getattr(request, "full_url", None) or str(request)
+    scheme = url.split(":", 1)[0].lower() if ":" in url else ""
+    if scheme not in ("http", "https"):
+        raise ValueError(f"refusing non-http(s) URL scheme: {scheme!r}")
+    return urlopen(request, timeout=timeout)  # nosec B310 - scheme validated above
+
+
 @dataclass(frozen=True)
 class UpdateResult:
     """Result of one release lookup.
@@ -120,7 +136,7 @@ def check_for_update(
         },
     )
     try:
-        with urlopen(request, timeout=timeout) as response:
+        with _safe_urlopen(request, timeout=timeout) as response:
             payload = json.loads(response.read().decode("utf-8"))
         if not isinstance(payload, list) or not payload:
             raise ValueError("GitHub tags response was empty")
@@ -260,7 +276,7 @@ def _fetch_latest_release(timeout: float = 30.0) -> dict | None:
         },
     )
     try:
-        with urlopen(request, timeout=timeout) as response:
+        with _safe_urlopen(request, timeout=timeout) as response:
             payload = json.loads(response.read().decode("utf-8"))
     except (HTTPError, URLError, TimeoutError, OSError, ValueError, TypeError, json.JSONDecodeError):
         return None
@@ -294,7 +310,7 @@ def _download_file(url: str, dest: Path, timeout: float) -> bool:
     """Download ``url`` to ``dest``. Returns True on success."""
     request = Request(url, headers={"User-Agent": USER_AGENT})
     try:
-        with urlopen(request, timeout=timeout) as response:
+        with _safe_urlopen(request, timeout=timeout) as response:
             dest.parent.mkdir(parents=True, exist_ok=True)
             with dest.open("wb") as fh:
                 while True:
@@ -315,7 +331,7 @@ def _expected_sha256(checksum_url: str, timeout: float) -> str | None:
     """Fetch a checksum file and return the expected hex digest, or None."""
     request = Request(checksum_url, headers={"User-Agent": USER_AGENT})
     try:
-        with urlopen(request, timeout=timeout) as response:
+        with _safe_urlopen(request, timeout=timeout) as response:
             text = response.read().decode("utf-8", errors="replace")
     except (HTTPError, URLError, TimeoutError, OSError):
         return None

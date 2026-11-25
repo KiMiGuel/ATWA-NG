@@ -20,17 +20,17 @@ from __future__ import annotations
 
 import zlib
 
-from Crypto.Cipher import ARC4
+from Crypto.Cipher import ARC4  # nosec B413 - WEP requires RC4 by protocol spec
 
 
 def rc4_keystream(key: bytes, length: int) -> bytes:
     """RC4 keystream of `length` bytes for `key`."""
-    return ARC4.new(key).encrypt(bytes(length))
+    return ARC4.new(key).encrypt(bytes(length))  # nosec B304 - WEP requires RC4
 
 
 def rc4_crypt(key: bytes, data: bytes) -> bytes:
     """RC4 encrypt/decrypt (XOR with keystream; symmetric)."""
-    return ARC4.new(key).encrypt(data)
+    return ARC4.new(key).encrypt(data)  # nosec B304 - WEP requires RC4
 
 
 def icv(plaintext: bytes) -> bytes:

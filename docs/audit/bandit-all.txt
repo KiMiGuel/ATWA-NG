@@ -1,0 +1,1240 @@
+Run started:2026-11-25 19:00:03.958572+00:00
+
+Test results:
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: src/atwa/attacks/beacon_flood.py:33:21
+32	    inspection (random suffix) but not an obviously synthetic string."""
+33	    suffix = "".join(random.choices(string.digits, k=4))
+34	    return f"Network-{suffix}"
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/dragonblood.py:202:4
+201	        sniffer.stop()
+202	    except Exception:  # noqa: BLE001, S110 - stop can race with thread teardown
+203	        pass
+204	    return found[0] if found else None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/atwa/attacks/eapol_flood.py:90:12
+89	            src = random_locally_administered_mac() if randomize_client else client
+90	            assert src is not None  # guaranteed above: randomize_client=False requires client
+91	            pkt = craft_eapol_start(bssid, src)
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/atwa/attacks/eviltwin.py:22:0
+21	import string
+22	import subprocess
+23	import tempfile
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/attacks/eviltwin.py:158:12
+157	    try:
+158	        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, check=check)
+159	        return r.returncode, (r.stdout + r.stderr).strip()
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/attacks/eviltwin.py:167:11
+166	def _popen(cmd: list[str]) -> subprocess.Popen:
+167	    return subprocess.Popen(
+168	        cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+169	        preexec_fn=os.setsid,  # noqa: PLW1509 - needed for process-group cleanup
+170	    )
+171	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/eviltwin.py:238:12
+237	                os.killpg(os.getpgid(p.pid), signal.SIGTERM)
+238	            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
+239	                pass
+240	        for f in tmpfiles:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/eviltwin.py:243:12
+242	                os.unlink(f)
+243	            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
+244	                pass
+245	        _flush_ip(iface_ap)
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/eviltwin.py:408:12
+407	                os.killpg(os.getpgid(p.pid), signal.SIGTERM)
+408	            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
+409	                pass
+410	        for f in tmpfiles:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/eviltwin.py:413:12
+412	                os.unlink(f)
+413	            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
+414	                pass
+415	        _flush_ip(iface_ap)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/atwa/attacks/eviltwin.py:468:8
+467	            return PmfBypassResult(elapsed=time.monotonic() - t_start, detail="no client associated to the rogue twin")
+468	        assert target_client is not None  # guaranteed by found=True above
+469	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/eviltwin.py:565:12
+564	                os.killpg(os.getpgid(p.pid), signal.SIGTERM)
+565	            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
+566	                pass
+567	        for f in tmpfiles:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/eviltwin.py:570:12
+569	                os.unlink(f)
+570	            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
+571	                pass
+572	        _flush_ip(iface_ap)
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/handshake.py:185:4
+184	        sniffer.stop()
+185	    except Exception:  # noqa: BLE001, S110 - stop can race with thread teardown
+186	        pass
+187	    if writer:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/online.py:124:8
+123	            sniffer.stop()
+124	        except Exception:  # noqa: BLE001, S110 - already stopped if stop_filter fired
+125	            pass
+126	    return found[0] if found else None
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/online.py:176:4
+175	        sniffer.stop()
+176	    except Exception:  # noqa: BLE001, S110 - already stopped if stop_filter fired
+177	        pass
+178	    return found[0] if found else None
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/online.py:211:8
+210	            sniffer.stop()
+211	        except Exception:  # noqa: BLE001, S110 - already stopped if stop_filter fired
+212	            pass
+213	    if not found:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/pmkid.py:70:4
+69	        sniffer.stop()
+70	    except Exception:  # noqa: BLE001, S110 - stop can race with thread teardown
+71	        pass
+72	    if found:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/pmkid.py:156:4
+155	        sniffer.stop()
+156	    except Exception:  # noqa: BLE001, S110 - stop can race with thread teardown
+157	        pass
+158	    if found:
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/atwa/attacks/wep_client.py:29:0
+28	import shutil
+29	import subprocess
+30	import tempfile
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/attacks/wep_client.py:256:15
+255	
+256	        proc = subprocess.Popen(
+257	            cmd, cwd=outdir, stdin=subprocess.DEVNULL,
+258	            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+259	        )
+260	        deadline = time.monotonic() + timeout
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/wps.py:79:8
+78	            sniffer.stop()
+79	        except Exception:  # noqa: BLE001, S110 - already stopped if stop_filter fired
+80	            pass
+81	        if not acked:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/wps.py:139:8
+138	            sniffer.stop()
+139	        except Exception:  # noqa: BLE001, S110 - stop can race with the sniffer's own timeout teardown
+140	            pass
+141	    return found[0] if found else None
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/wps.py:340:8
+339	            sniffer.stop()
+340	        except Exception:  # noqa: BLE001, S110 - stop can race with the sniffer's own timeout teardown
+341	            pass
+342	    return result.get("frame")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/wps.py:594:12
+593	                )
+594	            except Exception:  # noqa: BLE001, S110 - best-effort session teardown
+595	                pass
+596	        return r
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/attacks/wps.py:696:4
+695	        )
+696	    except Exception:  # noqa: BLE001, S110 - best-effort session teardown
+697	        pass
+698	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/capture/lock.py:57:12
+56	                self._sniffer.stop()
+57	            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
+58	                pass
+59	            self._sniffer = None
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/capture/lock.py:62:8
+61	            self._writer.close()
+62	        except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
+63	            pass
+64	
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/atwa/crack/aircrack.py:12:0
+11	import shutil
+12	import subprocess
+13	
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/crack/aircrack.py:73:15
+72	        """hashfile is a .cap/.pcap/.pcapng path here, not a 22000 hash file."""
+73	        proc = subprocess.run(self._cmd(hashfile, wordlist), capture_output=True, text=True,
+74	                              errors="replace", check=False, timeout=timeout)
+75	        cleaned = _clean(proc.stdout)
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/crack/aircrack.py:87:15
+86	        for the crack dialog's live output pane + real Stop button."""
+87	        proc = subprocess.Popen(
+88	            self._cmd(capfile, wordlist), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+89	            errors="replace",  # non-UTF-8 ESSIDs are echoed by aircrack's TUI
+90	            start_new_session=True,  # own process group so terminate_tree() can kill it
+91	        )
+92	        proc_holder["proc"] = proc
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/atwa/crack/convert.py:12:0
+11	import shutil
+12	import subprocess
+13	from pathlib import Path
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/crack/convert.py:57:11
+56	    Path(outfile).unlink(missing_ok=True)
+57	    proc = subprocess.run(
+58	        ["hcxpcapngtool", "-o", outfile, capfile], capture_output=True, text=True,
+59	        errors="replace", timeout=120, check=False,  # bounded, same as fix_capture/merge_captures below
+60	    )
+61	    if proc.returncode != 0:
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/crack/convert.py:57:11
+56	    Path(outfile).unlink(missing_ok=True)
+57	    proc = subprocess.run(
+58	        ["hcxpcapngtool", "-o", outfile, capfile], capture_output=True, text=True,
+59	        errors="replace", timeout=120, check=False,  # bounded, same as fix_capture/merge_captures below
+60	    )
+61	    if proc.returncode != 0:
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/crack/convert.py:104:11
+103	    Path(outfile).unlink(missing_ok=True)
+104	    proc = subprocess.run(
+105	        ["hcxhashtool", "-i", hashfile, f"--john={outfile}"], capture_output=True, text=True,
+106	        errors="replace", timeout=120, check=False,  # bounded, same as fix_capture/merge_captures below
+107	    )
+108	    if proc.returncode != 0:
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/crack/convert.py:104:11
+103	    Path(outfile).unlink(missing_ok=True)
+104	    proc = subprocess.run(
+105	        ["hcxhashtool", "-i", hashfile, f"--john={outfile}"], capture_output=True, text=True,
+106	        errors="replace", timeout=120, check=False,  # bounded, same as fix_capture/merge_captures below
+107	    )
+108	    if proc.returncode != 0:
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/crack/convert.py:137:11
+136	    out = organized_output_path("fixed", f"{label}{suffix}")
+137	    proc = subprocess.run(
+138	        ["pcapfix", "-k", "-o", str(out), str(cap)], capture_output=True, text=True, timeout=120, check=False
+139	    )
+140	    if proc.returncode != 0 or not out.exists() or out.stat().st_size == 0:
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/crack/convert.py:137:11
+136	    out = organized_output_path("fixed", f"{label}{suffix}")
+137	    proc = subprocess.run(
+138	        ["pcapfix", "-k", "-o", str(out), str(cap)], capture_output=True, text=True, timeout=120, check=False
+139	    )
+140	    if proc.returncode != 0 or not out.exists() or out.stat().st_size == 0:
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/atwa/crack/john.py:17:0
+16	import signal
+17	import subprocess
+18	import tempfile
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/crack/john.py:172:15
+171	        cmd.append(john_file)
+172	        proc = subprocess.run(
+173	            cmd,
+174	            capture_output=True,
+175	            text=True,
+176	            errors="replace",  # non-UTF-8 ESSIDs are echoed by john (raw bytes)
+177	            check=False,
+178	            timeout=timeout,
+179	        )
+180	        # John prints "No password hashes loaded" to STDERR, not stdout --
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/crack/john.py:207:15
+206	        on_line(f"fork: {fork}\n")
+207	        proc = subprocess.Popen(
+208	            cmd,
+209	            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+210	            errors="replace",  # non-UTF-8 ESSIDs are echoed by john (raw bytes)
+211	            stdin=subprocess.DEVNULL,
+212	            start_new_session=True,  # own process group so terminate_tree() can kill --fork children
+213	        )
+214	        proc_holder["proc"] = proc
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/atwa/crack/john.py:215:8
+214	        proc_holder["proc"] = proc
+215	        assert proc.stdout is not None
+216	        rejected = False
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/crack/john.py:241:15
+240	        cmd = [self.binary, f"--format={self.fmt}", f"--test={seconds}"]
+241	        proc = subprocess.run(cmd, capture_output=True, text=True, check=False, timeout=seconds + 30)
+242	        return (proc.stdout + proc.stderr).strip()
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/crack/native.py:77:4
+76	            return bytes(pkt["EAPOL"])
+77	    except Exception:  # noqa: BLE001, S110
+78	        pass
+79	    try:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/crack/native.py:84:4
+83	            return bytes(pkt[EAPOL])
+84	    except Exception:  # noqa: BLE001, S110
+85	        pass
+86	    return None
+
+--------------------------------------------------
+>> Issue: [B112:try_except_continue] Try, Except, Continue detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html
+   Location: src/atwa/crack/native.py:188:12
+187	                    continue
+188	            except Exception:  # noqa: BLE001, S112
+189	                continue
+190	            try:
+
+--------------------------------------------------
+>> Issue: [B112:try_except_continue] Try, Except, Continue detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html
+   Location: src/atwa/crack/native.py:192:12
+191	                d = pkt[Dot11]
+192	            except Exception:  # noqa: BLE001, S112
+193	                continue
+194	            if bssid_l and str(d.addr3).lower() != bssid_l:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/crack/native.py:211:16
+210	                            return ssid
+211	                except Exception:  # noqa: BLE001, S110
+212	                    pass
+213	                # advance
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/gui/attacks.py:289:28
+288	                                sniffer.stop()
+289	                            except Exception:  # noqa: BLE001, S110 - stop can race with thread teardown
+290	                                pass
+291	                            sniffer = None
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/gui/attacks.py:355:20
+354	                        sniffer.stop()
+355	                    except Exception:  # noqa: BLE001, S110 - stop can race with thread teardown
+356	                        pass
+357	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/atwa/gui/attacks.py:498:8
+497	    ):
+498	        assert self.mon_iface is not None
+499	        import time as _time
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/atwa/gui/elevate.py:15:0
+14	import os
+15	import subprocess
+16	import sys
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/gui/elevate.py:24:11
+23	    only while the credential timestamp is still fresh."""
+24	    proc = subprocess.run(
+25	        ["sudo", "-n", "true"],
+26	        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+27	        check=False,
+28	    )
+29	    return proc.returncode == 0
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/gui/elevate.py:24:11
+23	    only while the credential timestamp is still fresh."""
+24	    proc = subprocess.run(
+25	        ["sudo", "-n", "true"],
+26	        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+27	        check=False,
+28	    )
+29	    return proc.returncode == 0
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/gui/elevate.py:90:11
+89	    args = ["sudo", "-n" if cached else "-S", py_path, python_to_use, "-m", "atwa.cli", "gui"]
+90	    proc = subprocess.Popen(
+91	        args,
+92	        stdin=subprocess.PIPE if sudo_input else subprocess.DEVNULL,
+93	        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+94	        text=True, env=env,
+95	    )
+96	    try:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/atwa/gui/targets.py:678:8
+677	        continuously to disk. Stopped by _unlock_channel/_stop_lock_capture."""
+678	        assert self.mon_iface is not None
+679	        self._stop_lock_capture()
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/gui/toolbar.py:647:12
+646	                terminate_tree(crack_proc, grace=1.0)
+647	            except Exception:  # noqa: BLE001, S110 - shutdown cleanup is best-effort
+648	                pass
+649	        if self._auto_deauth_thread is not None:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/gui/toolbar.py:672:12
+671	                restart_network_manager(iface)
+672	            except Exception:  # noqa: BLE001, S110 - shutdown cleanup must be best-effort
+673	                pass
+674	        self.root.destroy()
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: src/atwa/gui/toolbar.py:704:19
+703	        for _ in range(30):
+704	            val += random.randint(-6, 6)
+705	            self.signal_graph.add_sample(val)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: src/atwa/injection_test.py:49:13
+48	    reply can be correlated to the frame that provoked it."""
+49	    first = (random.randint(0, 255) & 0xFC) | 0x02
+50	    rest = [random.randint(0, 255) for _ in range(5)]
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: src/atwa/injection_test.py:50:12
+49	    first = (random.randint(0, 255) & 0xFC) | 0x02
+50	    rest = [random.randint(0, 255) for _ in range(5)]
+51	    return ":".join(f"{b:02x}" for b in [first, *rest])
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/atwa/paths.py:25:0
+24	import shutil
+25	import subprocess
+26	import sys
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/paths.py:94:15
+93	    try:
+94	        proc = subprocess.run(
+95	            cmd, capture_output=True, text=True,
+96	            stdin=subprocess.DEVNULL, timeout=timeout, check=False,
+97	        )
+98	        return proc.returncode, proc.stdout, proc.stderr
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/atwa/radio/__init__.py:8:0
+7	import re
+8	import subprocess
+9	import time
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/radio/__init__.py:26:15
+25	    try:
+26	        proc = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=15, check=False)
+27	    except subprocess.TimeoutExpired:
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: src/atwa/radio/__init__.py:167:13
+166	    randomized rather than spoofing a specific real device."""
+167	    first = (random.randint(0, 255) & 0xFC) | 0x02  # clear multicast bit, set local-admin bit
+168	    rest = [random.randint(0, 255) for _ in range(5)]
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: src/atwa/radio/__init__.py:168:12
+167	    first = (random.randint(0, 255) & 0xFC) | 0x02  # clear multicast bit, set local-admin bit
+168	    rest = [random.randint(0, 255) for _ in range(5)]
+169	    return ":".join(f"{b:02x}" for b in [first, *rest])
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/radio/__init__.py:250:15
+249	    for name in _AIRMON_INTERFERING_PROCESSES:
+250	        proc = subprocess.run(
+251	            ["pkill", "-x", name], capture_output=True, stdin=subprocess.DEVNULL, timeout=10, check=False,
+252	        )
+253	        if proc.returncode == 0:
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/radio/__init__.py:250:15
+249	    for name in _AIRMON_INTERFERING_PROCESSES:
+250	        proc = subprocess.run(
+251	            ["pkill", "-x", name], capture_output=True, stdin=subprocess.DEVNULL, timeout=10, check=False,
+252	        )
+253	        if proc.returncode == 0:
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/radio/__init__.py:260:8
+259	        # can't be caught or ignored, then give it one more short wait.
+260	        subprocess.run(
+261	            ["pkill", "-9", "-x", name], capture_output=True, stdin=subprocess.DEVNULL, timeout=10, check=False,
+262	        )
+263	    _wait_until_dead(survivors, 1.0)
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/radio/__init__.py:260:8
+259	        # can't be caught or ignored, then give it one more short wait.
+260	        subprocess.run(
+261	            ["pkill", "-9", "-x", name], capture_output=True, stdin=subprocess.DEVNULL, timeout=10, check=False,
+262	        )
+263	    _wait_until_dead(survivors, 1.0)
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/radio/__init__.py:275:14
+274	    try:
+275	        out = subprocess.run(
+276	            ["NetworkManager", "--version"], capture_output=True, text=True,
+277	            stdin=subprocess.DEVNULL, timeout=5, check=False,
+278	        ).stdout.strip()
+279	    except (OSError, subprocess.TimeoutExpired):
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/radio/__init__.py:275:14
+274	    try:
+275	        out = subprocess.run(
+276	            ["NetworkManager", "--version"], capture_output=True, text=True,
+277	            stdin=subprocess.DEVNULL, timeout=5, check=False,
+278	        ).stdout.strip()
+279	    except (OSError, subprocess.TimeoutExpired):
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/radio/__init__.py:328:8
+327	    try:
+328	        subprocess.run(
+329	            ["nmcli", "device", "set", iface, "managed", "no"],
+330	            capture_output=True, stdin=subprocess.DEVNULL, timeout=10, check=False,
+331	        )
+332	        return True
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/radio/__init__.py:328:8
+327	    try:
+328	        subprocess.run(
+329	            ["nmcli", "device", "set", iface, "managed", "no"],
+330	            capture_output=True, stdin=subprocess.DEVNULL, timeout=10, check=False,
+331	        )
+332	        return True
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/radio/__init__.py:343:8
+342	    try:
+343	        subprocess.run(
+344	            ["nmcli", "device", "set", iface, "managed", "yes"],
+345	            capture_output=True, stdin=subprocess.DEVNULL, timeout=10, check=False,
+346	        )
+347	        return True
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/radio/__init__.py:343:8
+342	    try:
+343	        subprocess.run(
+344	            ["nmcli", "device", "set", iface, "managed", "yes"],
+345	            capture_output=True, stdin=subprocess.DEVNULL, timeout=10, check=False,
+346	        )
+347	        return True
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/radio/__init__.py:369:11
+368	    pattern = "|".join(re.escape(name) for name in names)
+369	    proc = subprocess.run(
+370	        ["pgrep", "-x", "-l", pattern], capture_output=True, text=True,
+371	        stdin=subprocess.DEVNULL, timeout=5, check=False,
+372	    )
+373	    found = set()
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/radio/__init__.py:369:11
+368	    pattern = "|".join(re.escape(name) for name in names)
+369	    proc = subprocess.run(
+370	        ["pgrep", "-x", "-l", pattern], capture_output=True, text=True,
+371	        stdin=subprocess.DEVNULL, timeout=5, check=False,
+372	    )
+373	    found = set()
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/radio/__init__.py:566:21
+565	        try:
+566	            active = subprocess.run(
+567	                ["systemctl", "is-active", "--quiet", manager],
+568	                capture_output=True, text=True,
+569	                stdin=subprocess.DEVNULL, timeout=10, check=False,
+570	            )
+571	        except (OSError, subprocess.TimeoutExpired):
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/radio/__init__.py:566:21
+565	        try:
+566	            active = subprocess.run(
+567	                ["systemctl", "is-active", "--quiet", manager],
+568	                capture_output=True, text=True,
+569	                stdin=subprocess.DEVNULL, timeout=10, check=False,
+570	            )
+571	        except (OSError, subprocess.TimeoutExpired):
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/radio/__init__.py:576:24
+575	        try:
+576	            restarted = subprocess.run(
+577	                ["systemctl", "restart", manager],
+578	                capture_output=True, text=True,
+579	                stdin=subprocess.DEVNULL, timeout=30, check=False,
+580	            )
+581	        except (OSError, subprocess.TimeoutExpired):
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/radio/__init__.py:576:24
+575	        try:
+576	            restarted = subprocess.run(
+577	                ["systemctl", "restart", manager],
+578	                capture_output=True, text=True,
+579	                stdin=subprocess.DEVNULL, timeout=30, check=False,
+580	            )
+581	        except (OSError, subprocess.TimeoutExpired):
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/scan/__init__.py:356:16
+355	                    sock.close()
+356	                except Exception:  # noqa: BLE001, S110 - close can race with teardown
+357	                    pass
+358	
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/atwa/scan/__init__.py:388:4
+387	    """
+388	    import subprocess
+389	    import time
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/scan/__init__.py:393:15
+392	    try:
+393	        proc = subprocess.run(
+394	            ["iw", "dev", iface, "scan"],
+395	            capture_output=True, text=True, timeout=60, check=False,
+396	        )
+397	    except (OSError, subprocess.TimeoutExpired):
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/scan/__init__.py:393:15
+392	    try:
+393	        proc = subprocess.run(
+394	            ["iw", "dev", iface, "scan"],
+395	            capture_output=True, text=True, timeout=60, check=False,
+396	        )
+397	    except (OSError, subprocess.TimeoutExpired):
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/atwa/update/__init__.py:19:0
+18	import shutil
+19	import subprocess
+20	import sys
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: src/atwa/update/__init__.py:123:13
+122	    try:
+123	        with urlopen(request, timeout=timeout) as response:
+124	            payload = json.loads(response.read().decode("utf-8"))
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/update/__init__.py:187:15
+186	    try:
+187	        proc = subprocess.run(
+188	            cmd,
+189	            capture_output=True,
+190	            text=True,
+191	            stdin=subprocess.DEVNULL,
+192	            cwd=str(cwd),
+193	            timeout=timeout,
+194	            check=False,
+195	        )
+196	        return proc.returncode, proc.stdout, proc.stderr
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: src/atwa/update/__init__.py:263:13
+262	    try:
+263	        with urlopen(request, timeout=timeout) as response:
+264	            payload = json.loads(response.read().decode("utf-8"))
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: src/atwa/update/__init__.py:297:13
+296	    try:
+297	        with urlopen(request, timeout=timeout) as response:
+298	            dest.parent.mkdir(parents=True, exist_ok=True)
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: src/atwa/update/__init__.py:318:13
+317	    try:
+318	        with urlopen(request, timeout=timeout) as response:
+319	            text = response.read().decode("utf-8", errors="replace")
+
+--------------------------------------------------
+>> Issue: [B413:blacklist] The pyCrypto library and its module ARC4 are no longer actively maintained and have been deprecated. Consider using pyca/cryptography library.
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b413-import-pycrypto
+   Location: src/atwa/wep/crypto.py:23:0
+22	
+23	from Crypto.Cipher import ARC4
+24	
+
+--------------------------------------------------
+>> Issue: [B304:blacklist] Use of insecure cipher Crypto.Cipher.ARC4.new. Replace with a known secure cipher such as AES.
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b304-b305-ciphers-and-modes
+   Location: src/atwa/wep/crypto.py:28:11
+27	    """RC4 keystream of `length` bytes for `key`."""
+28	    return ARC4.new(key).encrypt(bytes(length))
+29	
+
+--------------------------------------------------
+>> Issue: [B304:blacklist] Use of insecure cipher Crypto.Cipher.ARC4.new. Replace with a known secure cipher such as AES.
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b304-b305-ciphers-and-modes
+   Location: src/atwa/wep/crypto.py:33:11
+32	    """RC4 encrypt/decrypt (XOR with keystream; symmetric)."""
+33	    return ARC4.new(key).encrypt(data)
+34	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/atwa/wps/crypto.py:33:0
+32	DH_GROUP5_PRIME = int("".join(_DH_GROUP5_PRIME_TEXT.split()), 16)
+33	assert DH_GROUP5_PRIME.bit_length() == 1536, "DH group 5 prime must be exactly 1536 bits"
+34	DH_GROUP5_GENERATOR = 2
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: src/atwa/wps/oneshot.py:23:0
+22	import socket
+23	import subprocess
+24	import sys
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: src/atwa/wps/oneshot.py:147:12
+146	        try:
+147	            subprocess.run(
+148	                ["wpa_cli", "-i", interface, "terminate"],
+149	                capture_output=True,
+150	                errors="replace",
+151	                check=False,
+152	                timeout=5,
+153	            )
+154	        except subprocess.TimeoutExpired:
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/wps/oneshot.py:147:12
+146	        try:
+147	            subprocess.run(
+148	                ["wpa_cli", "-i", interface, "terminate"],
+149	                capture_output=True,
+150	                errors="replace",
+151	                check=False,
+152	                timeout=5,
+153	            )
+154	        except subprocess.TimeoutExpired:
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: src/atwa/wps/oneshot.py:188:20
+187	        ]
+188	        self.wpas = subprocess.Popen(
+189	            cmd,
+190	            stdout=subprocess.PIPE,
+191	            stderr=subprocess.STDOUT,
+192	            text=True,
+193	            errors="replace",
+194	        )
+195	        deadline = time.monotonic() + 10.0
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: src/atwa/wps/oneshot.py:304:8
+303	        """Return wpa_supplicant's stdout (always PIPE, so never None)."""
+304	        assert self.wpas.stdout is not None
+305	        return self.wpas.stdout
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/wps/oneshot.py:455:8
+454	            self.retsock.close()
+455	        except Exception:  # noqa: BLE001, S110 - cleanup must be best-effort
+456	            pass
+457	        try:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/wps/oneshot.py:459:8
+458	            self.wpas.terminate()
+459	        except Exception:  # noqa: BLE001, S110 - cleanup must be best-effort
+460	            pass
+461	        try:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: src/atwa/wps/oneshot.py:463:8
+462	            os.remove(self.res_socket_file)
+463	        except Exception:  # noqa: BLE001, S110 - cleanup must be best-effort
+464	            pass
+465	        shutil.rmtree(self.tempdir, ignore_errors=True)
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 14852
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 98
+		Medium: 4
+		High: 3
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 105
+Files skipped (0):
