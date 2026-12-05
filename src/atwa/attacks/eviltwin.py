@@ -42,6 +42,21 @@ _HOSTAPD_START_WAIT = 5  # seconds to wait for hostapd to come up
 _DNSMASQ_START_WAIT = 2
 
 
+def _cleanup(procs: list[subprocess.Popen], tmpfiles: list[str], iface_ap: str) -> None:
+    """Best-effort teardown shared by all three rogue-AP chains."""
+    for p in procs:
+        try:
+            os.killpg(os.getpgid(p.pid), signal.SIGTERM)
+        except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
+            pass
+    for f in tmpfiles:
+        try:
+            os.unlink(f)
+        except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
+            pass
+    _flush_ip(iface_ap)
+
+
 # ── result type ──────────────────────────────────────────────────────────────
 
 @dataclass
@@ -231,19 +246,6 @@ def run_downgrade_twin(
     procs: list[subprocess.Popen] = []
     tmpfiles: list[str] = []
 
-    def cleanup():
-        for p in procs:
-            try:
-                os.killpg(os.getpgid(p.pid), signal.SIGTERM)
-            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
-                pass
-        for f in tmpfiles:
-            try:
-                os.unlink(f)
-            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
-                pass
-        _flush_ip(iface_ap)
-
     try:
         log(f"assigning IP to {iface_ap}")
         if not _assign_ip(iface_ap):
@@ -348,7 +350,7 @@ def run_downgrade_twin(
 
     finally:
         stop.set()
-        cleanup()
+        _cleanup(procs, tmpfiles, iface_ap)
 
 
 # ── pmf_bypass_chain: PMF-required rogue twin + forced-reconnect capture ───────
@@ -400,19 +402,6 @@ def run_pmf_bypass_chain(
     t_start = time.monotonic()
     procs: list[subprocess.Popen] = []
     tmpfiles: list[str] = []
-
-    def cleanup():
-        for p in procs:
-            try:
-                os.killpg(os.getpgid(p.pid), signal.SIGTERM)
-            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
-                pass
-        for f in tmpfiles:
-            try:
-                os.unlink(f)
-            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
-                pass
-        _flush_ip(iface_ap)
 
     try:
         log(f"assigning IP to {iface_ap}")
@@ -518,7 +507,7 @@ def run_pmf_bypass_chain(
 
     finally:
         stop.set()
-        cleanup()
+        _cleanup(procs, tmpfiles, iface_ap)
 
 
 # ── owe_downgrade: OWE-transition rogue OPEN twin ──────────────────────────────
@@ -557,19 +546,6 @@ def run_owe_downgrade(
     t_start = time.monotonic()
     procs: list[subprocess.Popen] = []
     tmpfiles: list[str] = []
-
-    def cleanup():
-        for p in procs:
-            try:
-                os.killpg(os.getpgid(p.pid), signal.SIGTERM)
-            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
-                pass
-        for f in tmpfiles:
-            try:
-                os.unlink(f)
-            except Exception:  # noqa: BLE001, S110 - teardown must be best-effort
-                pass
-        _flush_ip(iface_ap)
 
     try:
         log(f"assigning IP to {iface_ap}")
@@ -645,4 +621,4 @@ def run_owe_downgrade(
 
     finally:
         stop.set()
-        cleanup()
+        _cleanup(procs, tmpfiles, iface_ap)
