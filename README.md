@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Version](https://img.shields.io/badge/version-2.8.0-green.svg)](https://github.com/KiMiGuel/ATWA-NG/releases)
+[![Version](https://img.shields.io/badge/version-3.0.0-green.svg)](https://github.com/KiMiGuel/ATWA-NG/releases)
 [![PyPI](https://img.shields.io/pypi/v/atwa.svg)](https://pypi.org/project/atwa/)
 [![Build](https://github.com/KiMiGuel/ATWA-NG/actions/workflows/release.yml/badge.svg)](https://github.com/KiMiGuel/ATWA-NG/actions)
 
